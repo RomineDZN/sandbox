@@ -1,3 +1,10 @@
+"""
+Simon Says Memory Game for ESP32
+
+See README for code upload instructions and breadboard layout/information. 
+
+"""
+
 from machine import Pin
 from time import sleep
 from random import randint
@@ -16,29 +23,13 @@ for led in leds:
 button_pins = [14, 25, 26, 27]
 buttons = []
 
-for pin in button_pins:
-    button = Pin(pin, Pin.IN, Pin.PULL_UP)
-    buttons.append(button)
-
-while True: 
-    def flash_led(index):
+def flash_led(index):
         leds[index].on()
         sleep(0.5)
         leds[index].off()
         sleep(0.2)
 
-    sequence = []
-
-    for i in range(4): 
-        led_flash_num = randint(0,3)
-        sequence.append(led_flash_num)
-
-    print(sequence)    
-
-    for index in sequence:
-        flash_led(index)
-
-    def get_button():
+def get_button():
         while True:
             for index, button in enumerate(buttons):
                 if button.value() == 0:
@@ -52,12 +43,11 @@ while True:
                             sleep(0.01)
 
                         leds[index].off() 
-                        
+
                         return index
             sleep(0.01)                
 
-
-    def flash_all(times, duration):
+def flash_all(times, duration):
         for flash in range(times):
             for led in leds:
                 led.on()
@@ -68,6 +58,24 @@ while True:
                 led.off()
 
             sleep(duration)
+
+
+for pin in button_pins:
+    button = Pin(pin, Pin.IN, Pin.PULL_UP)
+    buttons.append(button)
+
+while True: 
+
+    sequence = []
+
+    for i in range(4): 
+        led_flash_num = randint(0,3)
+        sequence.append(led_flash_num)
+
+    print(sequence)    
+
+    for index in sequence:
+        flash_led(index)      
 
     input_sequence = []
 
