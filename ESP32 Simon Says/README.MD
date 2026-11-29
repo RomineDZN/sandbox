@@ -21,14 +21,14 @@ Follow the steps found here: https://micropython.org/download/ESP32_GENERIC/
 ### Upload code to ESP32
 
 1. mpremote will need to be installed to upload code from the command line to the ESP32. 
-'''pip install --user mpremote'''
-2. CD into directory where '''memory_game_2.py''' is downloaded. 
+```pip install --user mpremote```
+2. CD into directory where ```memory_game_2.py``` is downloaded. 
 3. In your terminal, type the following command to check the COM port of your ESP32:
-'''py -m mpremote devs'''
-4. Enter this command to upload '''memory_game_2.py''' to the ESP32 as '''main.py'''
-'''py -m mpremote connect (com port) fs cp .\memory_game_2.py :main.py'''
+```py -m mpremote devs```
+4. Enter this command to upload ```memory_game_2.py``` to the ESP32 as ```main.py```
+```py -m mpremote connect (com port) fs cp .\memory_game_2.py :main.py```
 5. Once uploaded, reset your ESP32 with the reset button on the board or by typing the reset command into the terminal
-'''py -m mpremote connect COM4 reset''' 
+```py -m mpremote connect COM4 reset``` 
 6. The game should start. Have fun! 
 
 ## Game Logic
