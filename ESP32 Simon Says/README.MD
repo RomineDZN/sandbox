@@ -10,7 +10,7 @@ This project was started for me to get familiar with programming an ESP32 using 
 
 I wanted to put the ESP32 directly on to the breadboard to clean up the wiring and make this a single package. To do so, I had to remove the power rails from one side of one of the breadboards so that the spacing was correct for the ESP32, leaving at least one column of pins open on either side of the ESP32 on the breadboard. 
 
-Each LED is grounded to a ground rail and the anode is wired in series with a 330ohm resistor to GPIO Pins 2, 4, 5, and 18 on the ESP32. The buttons are tied to a common ground on the opposite power rail to the ESP32. The buttons are wired in series to GPIO pins 14, 27, 26, and 25 on the ESP32. 
+Each LED is grounded to a ground rail and the anode is wired in series with a 330ohm resistor to GPIO Pins 2, 4, 5, and 18 on the ESP32. The buttons are tied to a common ground on the opposite power rail to the ESP32. The buttons are wired to GPIO pins 14, 27, 26, and 25 on the ESP32. 
 
 ## ESP32 Setup
 
